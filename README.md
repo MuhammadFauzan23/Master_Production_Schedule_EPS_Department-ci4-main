@@ -1,102 +1,94 @@
-# CodeIgniter 4 Development
+# Master Production Schedule EPS Department
 
-[![Build Status](https://github.com/codeigniter4/CodeIgniter4/workflows/PHPUnit/badge.svg)](https://github.com/codeigniter4/CodeIgniter4/actions?query=workflow%3A%22PHPUnit%22)
-[![Coverage Status](https://coveralls.io/repos/github/codeigniter4/CodeIgniter4/badge.svg?branch=develop)](https://coveralls.io/github/codeigniter4/CodeIgniter4?branch=develop)
-[![Downloads](https://poser.pugx.org/codeigniter4/framework/downloads)](https://packagist.org/packages/codeigniter4/framework)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/codeigniter4/CodeIgniter4)](https://packagist.org/packages/codeigniter4/framework)
-[![GitHub stars](https://img.shields.io/github/stars/codeigniter4/CodeIgniter4)](https://packagist.org/packages/codeigniter4/framework)
-[![GitHub license](https://img.shields.io/github/license/codeigniter4/CodeIgniter4)](https://github.com/codeigniter4/CodeIgniter4/blob/develop/LICENSE)
-[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/codeigniter4/CodeIgniter4/pulls)
-<br>
+Aplikasi web untuk membantu perencanaan dan pemantauan jadwal produksi di departemen EPS. Sistem menyatukan informasi pekerjaan produksi, mesin, material, maintenance, catatan operasional, dan jadwal yang telah dirilis.
 
-## What is CodeIgniter?
+> **Kerahasiaan konfigurasi:** README ini tidak memuat kredensial, alamat server, port, nama database operasional, maupun nilai konfigurasi internal. Simpan konfigurasi lokal di luar dokumentasi dan jangan commit file atau kredensial rahasia.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](http://codeigniter.com).
+## Gambaran Umum
 
-This repository holds the source code for CodeIgniter 4 only.
-Version 4 is a complete rewrite to bring the quality and the code into a more modern version,
-while still keeping as many of the things intact that has made people love the framework over the years.
+Aplikasi mendukung planner dalam menyusun urutan pekerjaan produksi dan memberikan akses kepada pengguna terkait untuk melihat jadwal yang sudah dipublikasikan. Data produksi dapat dihubungkan dengan master finish good, BOM, material, mesin, dan informasi mould. Jadwal dapat dilengkapi dengan catatan shift serta informasi maintenance.
 
-More information about the plans for version 4 can be found in [the announcement](http://forum.codeigniter.com/thread-62615.html) on the forums.
+Sistem menyediakan pengelolaan akun dan hak akses agar menu yang tersedia dapat disesuaikan dengan peran pengguna, seperti administrator, planner, dan karyawan.
 
-### Documentation
+## Fitur
 
-The [User Guide](https://codeigniter4.github.io/userguide/) is the primary documentation for CodeIgniter 4.
+- **Autentikasi dan sesi pengguna** — login, logout, serta pembatasan akses berdasarkan status akun dan hak akses.
+- **Perencanaan produksi** — mengelola pekerjaan, route card, kuantitas, mesin, cavity, material, mould, dan urutan produksi.
+- **Jadwal master dan sub-jadwal** — mengelompokkan pekerjaan, mengatur urutan, dan mengelola hubungan antarpekerjaan.
+- **Referensi produksi** — menggunakan data finish good, BOM, revisi, material, mesin, dan cycle time.
+- **Maintenance mesin** — mencatat, memperbarui, menghapus, dan mengatur visibilitas informasi maintenance.
+- **Catatan operasional** — mengelola informasi produksi dan catatan shift.
+- **Release jadwal** — memublikasikan jadwal berdasarkan tanggal, termasuk informasi catatan dan maintenance yang relevan.
+- **Manajemen pengguna dan hak akses** — mengelola akun, role, posisi, menu, submenu, serta akses menu.
 
-The current **in-progress** User Guide can be found [here](https://codeigniter4.github.io/CodeIgniter4/).
-As with the rest of the framework, it is a work in progress, and will see changes over time to structure, explanations, etc.
+## Alur Kerja Singkat
 
-You might also be interested in the [API documentation](https://codeigniter4.github.io/api/) for the framework components.
+1. Pengguna masuk dengan akun yang diberikan administrator.
+2. Planner memilih referensi produk dan memasukkan detail pekerjaan produksi.
+3. Pekerjaan disusun menurut mesin, kelompok, dan urutan yang diperlukan.
+4. Informasi maintenance dan catatan operasional ditambahkan bila diperlukan.
+5. Planner meninjau lalu merilis jadwal untuk tanggal yang ditentukan.
+6. Karyawan melihat jadwal dan informasi yang telah dirilis.
 
-## Important Change with index.php
+## Teknologi
 
-index.php is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- PHP dan CodeIgniter 4
+- PostgreSQL
+- HTML, CSS, Bootstrap, dan JavaScript
+- Pola aplikasi Model–View–Controller (MVC)
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## Persyaratan
 
-**Please** read the user guide for a better explanation of how CI4 works!
+- PHP 7.4 atau lebih baru yang kompatibel dengan dependensi proyek.
+- Composer.
+- Ekstensi PHP yang dibutuhkan CodeIgniter, termasuk `intl`, `mbstring`, `curl`, `json`, dan `xml`.
+- Driver PostgreSQL untuk PHP (`pgsql`/`pdo_pgsql`).
+- Layanan PostgreSQL dan database yang sudah disiapkan oleh administrator.
 
-## Repository Management
+Pastikan versi PHP CLI yang digunakan untuk menjalankan aplikasi memiliki ekstensi PostgreSQL aktif.
 
-CodeIgniter is developed completely on a volunteer basis. As such, please give up to 7 days
-for your issues to be reviewed. If you haven't heard from one of the team in that time period,
-feel free to leave a comment on the issue so that it gets brought back to our attention.
+## Menjalankan Secara Lokal
 
-We use GitHub issues to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+1. Siapkan PHP, Composer, dan PostgreSQL sesuai lingkungan pengembangan.
+2. Buat salinan konfigurasi lokal CodeIgniter dan isi pengaturan koneksi secara lokal menggunakan kredensial yang berwenang. Jangan menaruh nilai rahasia di README, source control, atau pesan publik.
+3. Siapkan database dan skema menggunakan prosedur internal yang telah disetujui. Dump skema yang tersedia di `database/db_EPSproduction.sql` hanya boleh digunakan jika sesuai dan Anda berwenang mengaksesnya.
+4. Pasang dependensi:
 
-If you raise an issue here that pertains to support or a feature request, it will
-be closed! If you are not sure if you have found a bug, raise a thread on the forum first -
-someone else may have encountered the same thing.
+   ```sh
+   composer install
+   ```
 
-Before raising a new GitHub issue, please check that your bug hasn't already
-been reported or fixed.
+5. Jalankan server pengembangan:
 
-We use pull requests (PRs) for CONTRIBUTIONS to the repository.
-We are looking for contributions that address one of the reported bugs or
-approved work packages.
+   ```sh
+   php spark serve
+   ```
 
-Do not use a PR as a form of feature request.
-Unsolicited contributions will only be considered if they fit nicely
-into the framework roadmap.
-Remember that some components that were part of CodeIgniter 3 are being moved
-to optional packages, with their own repository.
+   Alternatifnya, jalankan melalui Laragon atau web server lain dengan document root diarahkan ke folder `public`.
 
-## Contributing
+Langkah di atas merupakan panduan umum. Nama database, alamat host, port, username, password, dan nilai konfigurasi lainnya sengaja tidak dicantumkan; dapatkan pengaturan tersebut melalui kanal internal yang aman.
 
-We **are** accepting contributions from the community! It doesn't matter whether you can code, write documentation, or help find bugs, 
-all contributions are welcome. 
+## Struktur Kode
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/contributing/README.md).
+| Direktori | Kegunaan |
+|---|---|
+| `app/Controllers/` | Mengatur request dan alur fitur aplikasi |
+| `app/Models/` | Mengakses serta mengelola data |
+| `app/Views/` | Halaman dan komponen antarmuka |
+| `app/Config/` | Konfigurasi aplikasi |
+| `app/Filters/` | Filter autentikasi dan akses |
+| `app/Helpers/` | Fungsi pendukung |
+| `database/` | Berkas terkait database |
+| `public/` | Entry point dan aset publik |
 
-CodeIgniter has had thousands on contributions from people since its creation. This project would not be what it is without them. 
+## Keamanan dan Data
 
-<a href="https://github.com/codeigniter4/CodeIgniter4/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=codeigniter4/CodeIgniter4" />
-</a>
+- Jangan menambahkan `.env`, kredensial database, dump data operasional, atau data pribadi ke commit.
+- Jangan menyalin konfigurasi rahasia ke dokumentasi, tangkapan layar, atau kanal komunikasi publik.
+- Batasi akses database dan file konfigurasi kepada pihak yang berwenang.
+- Gunakan data operasional hanya sesuai kebijakan organisasi.
+- Jika kredensial terlanjur terekspos, segera minta administrator menggantinya.
 
-Made with [contrib.rocks](https://contrib.rocks).
+## Catatan
 
-## Server Requirements
-
-PHP version 7.4 or higher is required, with the following extensions installed:
-
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- xml (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php)
-
-## Running CodeIgniter Tests
-
-Information on running the CodeIgniter test suite can be found in the [README.md](tests/README.md) file in the tests directory.
+README ini menjelaskan fungsi aplikasi dan cara menjalankan lingkungan pengembangan secara umum. Prosedur akses database, deployment, kredensial, dan konfigurasi khusus organisasi harus mengikuti dokumentasi internal yang berwenang.
