@@ -12,8 +12,8 @@ class UserModel extends Model
         $query = "SELECT tblweb_users.*, tblsysuserposition.*, tblweb_privilege.* FROM tblweb_users 
                     JOIN tblsysuserposition ON tblsysuserposition.iduserposition = tblweb_users.position
                         JOIN tblweb_privilege ON tblweb_privilege.id = tblweb_users.privilege
-                            WHERE tblweb_users.nik = '$idUser'";
-        return $this->db->query($query)->getResultArray();
+                            WHERE tblweb_users.nik = ?";
+        return $this->db->query($query, [$idUser])->getResultArray();
     }
 
     public function geteditUser($data)

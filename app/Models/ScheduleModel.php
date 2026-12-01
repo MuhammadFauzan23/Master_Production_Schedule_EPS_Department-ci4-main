@@ -17,53 +17,57 @@ class ScheduleModel extends Model
         foreach ($data_form as $data_form) {
             $id = $data_form['idform'];
             $query =    "SELECT tblfile_form.*, 
-                            (SELECT if(COUNT(tbltrn_production1.cycletime) >= 1,tbltrn_production1.cycletime,  null) FROM tbltrn_production1 
-                                    WHERE tbltrn_production1.routecardno = tblfile_form.rc_no),
-                            (SELECT  if(COUNT(tblmas_finishgood.fgcodegen) >= 1, tblmas_finishgood.fgcodegen, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg) AS fgcodegen,
-                            (SELECT  if(COUNT(tblmas_finishgood.fgcodeint) >= 1, tblmas_finishgood.fgcodeint, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS fgcodeint,
-                            (SELECT  if(COUNT(tblmas_finishgood.int_density) >= 1, tblmas_finishgood.int_density, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS int_density,      
-                            (SELECT  if(COUNT(tblmas_finishgood.fgweight) >= 1, tblmas_finishgood.fgweight, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS fgweight,        
-                            (SELECT  if(COUNT(tblfile_mould_size.mould_size) >= 1, tblfile_mould_size.mould_size, null) from tblfile_mould_size 
-                                    WHERE tblfile_mould_size.id = tblfile_form.mould_size)AS mould_size,        
-                            (SELECT  if(COUNT(tblfile_mould_status.mould_name) >= 1, tblfile_mould_status.mould_name, null) from tblfile_mould_status 
-                                    WHERE tblfile_mould_status.id = tblfile_form.mould_status)AS mould_status,        
+                            (SELECT tbltrn_production1.cycletime FROM tbltrn_production1
+                                    WHERE tbltrn_production1.routecardno = tblfile_form.rc_no LIMIT 1) AS cycletime,
+                            (SELECT tblmas_finishgood.fgcodegen FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodegen,
+                            (SELECT tblmas_finishgood.fgcodeint FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodeint,
+                            (SELECT tblmas_finishgood.int_density FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS int_density,
+                            (SELECT tblmas_finishgood.fgweight FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgweight,
+                            (SELECT tblfile_mould_size.mould_size FROM tblfile_mould_size
+                                    WHERE tblfile_mould_size.id = tblfile_form.mould_size LIMIT 1) AS mould_size,
+                            (SELECT tblfile_mould_status.mould_name FROM tblfile_mould_status
+                                    WHERE tblfile_mould_status.id = tblfile_form.mould_status LIMIT 1) AS mould_status,
                             (SELECT SUM(tbltrnweb_prodeps1stdtl.totalqty) FROM tbltrnweb_prodeps1stdtl 
                                     WHERE tbltrnweb_prodeps1stdtl.routecardno = tblfile_form.rc_no) AS totalqty
                              
-                            FROM tblfile_form WHERE tblfile_form.idform = $id OR tblfile_form.gabung = $id ORDER BY tblfile_form.urutan ASC";
+                            FROM tblfile_form WHERE tblfile_form.idform = ? OR tblfile_form.gabung = ? ORDER BY tblfile_form.urutan ASC";
 
-            array_push($data, $this->db->query($query)->getResultArray());
+            array_push($data, $this->db->query($query, [$id, $id])->getResultArray());
         }
         return $data;
     }
 
     public function dataById($idform, $stts)
     {
-        $data_form = $this->db->table('tblfile_form')->where(['idform' => $idform], ['stts' => $stts])->get()->getResultArray(); // data yang urutan no 1;
+        $data_form = $this->db->table('tblfile_form')
+            ->where('idform', $idform)
+            ->where('stts', $stts)
+            ->get()
+            ->getResultArray();
 
         $data = [];
         foreach ($data_form as $data_form) {
             $query =    "SELECT tblfile_form.*, 
-                            (SELECT if(COUNT(tbltrn_production1.cycletime) >= 1,tbltrn_production1.cycletime,  null) FROM tbltrn_production1 
-                                    WHERE tbltrn_production1.routecardno = tblfile_form.rc_no),
-                            (SELECT  if(COUNT(tblmas_finishgood.fgcodegen) >= 1, tblmas_finishgood.fgcodegen, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg) AS fgcodegen,
-                            (SELECT  if(COUNT(tblmas_finishgood.fgcodeint) >= 1, tblmas_finishgood.fgcodeint, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS fgcodeint,
-                            (SELECT  if(COUNT(tblmas_finishgood.int_density) >= 1, tblmas_finishgood.int_density, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS int_density,      
-                            (SELECT  if(COUNT(tblmas_finishgood.fgweight) >= 1, tblmas_finishgood.fgweight, null) from tblmas_finishgood 
-                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg)AS fgweight,        
+                            (SELECT tbltrn_production1.cycletime FROM tbltrn_production1
+                                    WHERE tbltrn_production1.routecardno = tblfile_form.rc_no LIMIT 1) AS cycletime,
+                            (SELECT tblmas_finishgood.fgcodegen FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodegen,
+                            (SELECT tblmas_finishgood.fgcodeint FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodeint,
+                            (SELECT tblmas_finishgood.int_density FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS int_density,
+                            (SELECT tblmas_finishgood.fgweight FROM tblmas_finishgood
+                                    WHERE tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgweight,
                             (SELECT SUM(tbltrnweb_prodeps1stdtl.totalqty) FROM tbltrnweb_prodeps1stdtl 
                                     WHERE tbltrnweb_prodeps1stdtl.routecardno = tblfile_form.rc_no) AS totalqty
                              
-                            FROM tblfile_form WHERE tblfile_form.idform = $idform";
+                            FROM tblfile_form WHERE tblfile_form.idform = ?";
 
-            array_push($data, $this->db->query($query)->getResultArray());
+            array_push($data, $this->db->query($query, [$idform])->getResultArray());
         }
         return $data;
     }
@@ -71,11 +75,17 @@ class ScheduleModel extends Model
     public function AddformscheduleModel($data)
     {
         if ($data['urutan'] != 1) {
-            $this->db->query("set @count:=" . $data['urutan']);
-            $query = "UPDATE tblfile_form SET tblfile_form.urutan = @count:= @count+1 
-                        WHERE tblfile_form.gabung = " . $data['gabung'] . " AND tblfile_form.urutan >= " . $data['urutan'] . " ORDER BY tblfile_form.urutan ASC";
-            // dd($data);
-            $this->db->query($query);
+            $query = "WITH ordered AS (
+                            SELECT idform,
+                                   (CAST(? AS integer) + ROW_NUMBER() OVER (ORDER BY urutan ASC, idform ASC))::integer AS new_urutan
+                            FROM tblfile_form
+                            WHERE gabung = ? AND urutan >= ?
+                        )
+                        UPDATE tblfile_form AS form
+                        SET urutan = ordered.new_urutan
+                        FROM ordered
+                        WHERE form.idform = ordered.idform";
+            $this->db->query($query, [$data['urutan'], $data['gabung'], $data['urutan']]);
             $this->db->table('tblfile_form')->insert($data);
         } else {
             $this->db->table('tblfile_form')->insert($data);
@@ -144,8 +154,8 @@ class ScheduleModel extends Model
 
     public function getRevno($idfg)
     {
-        $query = "SELECT * FROM tblmas_bom2 where idfg = '$idfg'";
-        return $this->db->query($query)->getResultArray();
+        $query = "SELECT * FROM tblmas_bom2 WHERE idfg = ?";
+        return $this->db->query($query, [$idfg])->getResultArray();
     }
 
     public function getambilDataRev($fg)
@@ -154,8 +164,8 @@ class ScheduleModel extends Model
                         FROM tblmas_bom2 
                             JOIN tblmas_bom1 on tblmas_bom1.idfg = tblmas_bom2.idfg
                                 JOIN tblmas_material on tblmas_material.idmaterial = tblmas_bom2.idmaterial
-                                    WHERE tblmas_bom2.idfg = '$fg' AND tblmas_bom1.stsdefault = 1";
-        return $this->db->query($query)->getResultArray();
+                                    WHERE tblmas_bom2.idfg = ? AND tblmas_bom1.stsdefault = 1";
+        return $this->db->query($query, [$fg])->getResultArray();
     }
 
     public function getambilDatamtr($rev, $fg)
@@ -164,14 +174,17 @@ class ScheduleModel extends Model
                         FROM tblmas_bom2 
                             JOIN tblmas_bom1 on tblmas_bom1.idfg = tblmas_bom2.idfg
                                 JOIN tblmas_material on tblmas_material.idmaterial = tblmas_bom2.idmaterial
-                                    WHERE tblmas_bom2.revno = $rev AND tblmas_bom2.idfg = '$fg' AND tblmas_bom1.stsdefault = 1";
-        return $this->db->query($query)->getRowArray();
+                                    WHERE tblmas_bom2.revno = ? AND tblmas_bom2.idfg = ? AND tblmas_bom1.stsdefault = 1";
+        return $this->db->query($query, [$rev, $fg])->getRowArray();
     }
 
     public function getDataMachine()
     {
-        $query = "SELECT * FROM `tblfile_machine` WHERE `idmachine` LIKE 'E-%' AND stsactive = 1";
-        return $this->db->query($query)->getResultArray();
+        return $this->db->table('tblfile_machine')
+            ->like('idmachine', 'E-', 'after')
+            ->where('stsactive', 1)
+            ->get()
+            ->getResultArray();
     }
 
     public function datamachinebyID($idmachine)
@@ -192,19 +205,24 @@ class ScheduleModel extends Model
                         FROM tblmas_bom2 
                             JOIN tblmas_bom1 on tblmas_bom1.idfg = tblmas_bom2.idfg
                                 JOIN tblmas_material on tblmas_material.idmaterial = tblmas_bom2.idmaterial
-                                    WHERE tblmas_bom2.idfg = '$mas_fg' AND tblmas_bom1.stsdefault = 1";
-            $data =  $this->db->query($query)->getResultArray();
+                                    WHERE tblmas_bom2.idfg = ? AND tblmas_bom1.stsdefault = 1";
+            $data =  $this->db->query($query, [$mas_fg])->getResultArray();
         }
         return $data;
     }
 
     public function getmachineautoselect($idmachine)
     {
-        if ($idmachine) {
-            $query = "SELECT * FROM `tblfile_machine` WHERE `idmachine` LIKE 'E-%' AND stsactive = 1 and idmachine = '$idmachine'";
-            $data = $this->db->query($query)->getResultArray();
+        if (!$idmachine) {
+            return [];
         }
-        return $data;
+
+        return $this->db->table('tblfile_machine')
+            ->like('idmachine', 'E-', 'after')
+            ->where('stsactive', 1)
+            ->where('idmachine', $idmachine)
+            ->get()
+            ->getResultArray();
     }
 
     public function getMaterial($idform = null)
@@ -222,17 +240,17 @@ class ScheduleModel extends Model
     {
         $query =
             "SELECT tblfile_form.material, tblfile_form.*, 
-				(SELECT  if(COUNT(tblmas_finishgood.fgcodegen) >= 1, tblmas_finishgood.fgcodegen,null) 
- 					from tblmas_finishgood where tblmas_finishgood.idfg = tblfile_form.idfg)AS fgcodegen,
+				(SELECT tblmas_finishgood.fgcodegen
+ 					from tblmas_finishgood where tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodegen,
  
- 				(SELECT  if(COUNT(tblmas_finishgood.fgcodeint) >= 1, tblmas_finishgood.fgcodeint,null) 
- 					from tblmas_finishgood where tblmas_finishgood.idfg = tblfile_form.idfg)AS fgcodeint,
+ 				(SELECT tblmas_finishgood.fgcodeint
+ 					from tblmas_finishgood where tblmas_finishgood.idfg = tblfile_form.idfg LIMIT 1) AS fgcodeint,
 
-			    (SELECT tbltrn_production1.cycletime FROM tbltrn_production1 
-				 	WHERE tbltrn_production1.routecardno = tblfile_form.rc_no) as rc_no,
+			    (SELECT tbltrn_production1.cycletime FROM tbltrn_production1
+				 	WHERE tbltrn_production1.routecardno = tblfile_form.rc_no LIMIT 1) as rc_no,
 
-			    (SELECT tbltrn_production1.idmaterial FROM tbltrn_production1 
-				 	WHERE tbltrn_production1.routecardno = tblfile_form.rc_no) as idmaterial
+			    (SELECT tbltrn_production1.idmaterial FROM tbltrn_production1
+				 	WHERE tbltrn_production1.routecardno = tblfile_form.rc_no LIMIT 1) as idmaterial
 
 				FROM tblfile_form WHERE tblfile_form.urutan= 1 ORDER BY tblfile_form.urutan ASC";
         return $this->db->query($query)->getResultArray();
@@ -296,8 +314,7 @@ class ScheduleModel extends Model
         $this->db->table('tblfile_form')->where(['idform' => $data])->delete();
         $this->db->table('tblfile_form')->where(['gabung' => $data])->delete();
         if ($cek['urutan'] != 1) {
-            $this->db->query("set @count:=1");
-            $this->db->query("UPDATE tblfile_form SET tblfile_form.urutan=@count:=@count+1 WHERE tblfile_form.gabung = $master ORDER BY tblfile_form.urutan");
+            $this->renumberFormChildren($master);
         }
 
         $pesan = [
@@ -396,8 +413,7 @@ class ScheduleModel extends Model
             'urutan' => 1
         ]);
 
-        $this->db->query("set @count:=1");
-        $this->db->query("UPDATE tblfile_form SET tblfile_form.urutan=@count:=@count+1 WHERE tblfile_form.gabung = $master ORDER BY tblfile_form.urutan");
+        $this->renumberFormChildren($master);
 
         $pesan = [
             'stts' => true,
@@ -405,5 +421,21 @@ class ScheduleModel extends Model
         ];
 
         return $pesan;
+    }
+
+    private function renumberFormChildren($master)
+    {
+        $query = "WITH ordered AS (
+                        SELECT idform,
+                               (ROW_NUMBER() OVER (ORDER BY urutan ASC, idform ASC) + 1)::integer AS new_urutan
+                        FROM tblfile_form
+                        WHERE gabung = ?
+                    )
+                    UPDATE tblfile_form AS form
+                    SET urutan = ordered.new_urutan
+                    FROM ordered
+                    WHERE form.idform = ordered.idform";
+
+        $this->db->query($query, [$master]);
     }
 }

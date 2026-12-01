@@ -11,11 +11,14 @@ class MaintenanceModel extends Model
 
     public function getMachine()
     {
-        $query = "SELECT * FROM tblfile_machine WHERE idmachine LIKE 'E-%' ";
+        $machine = $this->db->table('tblfile_machine')
+            ->like('idmachine', 'E-', 'after')
+            ->get()
+            ->getResultArray();
         $pesan = [
             'stts' => false,
             'msg' => "anda tidak memiliki akses untuk ini...!",
-            'machine' => $this->db->query($query)->getResultArray(),
+            'machine' => $machine,
             'fg' => $this->db->table('tblmas_finishgood')->where(['stsactive' => '1'])->limit(1000)->get()->getResultArray(),
         ];
 
@@ -29,15 +32,11 @@ class MaintenanceModel extends Model
 
     public function getMaintenRelease() //rilis data
     {
-        if ($data_form['view_maintenance'] = 1) {
-            $rilis = $this->db->table('tblfile_form_release')->get()->getResultArray();
-            foreach ($rilis as $rilis) {
-                $idmenten = $rilis['id_maintenance'];
-                $query = "SELECT * FROM tblfile_form_maintenance JOIN tblfile_form_release ON tblfile_form_release.id_maintenance = tblfile_form_maintenance.idmaintenance WHERE tblfile_form_maintenance.view_maintenance = 1";
-
-                return $this->db->query($query)->getResultArray();
-            }
-        }
+        $query = "SELECT * FROM tblfile_form_maintenance
+                  JOIN tblfile_form_release
+                    ON tblfile_form_release.id_maintenance = tblfile_form_maintenance.idmaintenance
+                  WHERE tblfile_form_maintenance.view_maintenance = 1";
+        return $this->db->query($query)->getResultArray();
     }
 
 

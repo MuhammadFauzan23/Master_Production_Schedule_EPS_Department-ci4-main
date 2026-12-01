@@ -1,0 +1,62 @@
+ERROR - 2026-11-30 20:11:38 --> ErrorException: pg_query(): Query failed: ERROR:  operator does not exist: smallint = character varying
+LINE 4: ...osition&quot; ON &quot;tblsysuserposition&quot;.&quot;iduserposition&quot; = &quot;tblweb_...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts. in C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Database\Postgre\Connection.php:140
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', 'C:\\laragon\\www\\...', 140, Array)
+#1 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Database\Postgre\Connection.php(140): pg_query(Resource id #128, 'SELECT "tblweb_...')
+#2 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Database\BaseConnection.php(693): CodeIgniter\Database\Postgre\Connection->execute('SELECT "tblweb_...')
+#3 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "tblweb_...')
+#4 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Database\BaseBuilder.php(1585): CodeIgniter\Database\BaseConnection->query('SELECT "tblweb_...', Array, false)
+#5 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\app\Models\AuthModel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#6 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\app\Controllers\Auth.php(33): App\Models\AuthModel->login('fauzan', '39adb8d1fba0940...', 'aktif')
+#7 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\CodeIgniter.php(904): App\Controllers\Auth->login()
+#8 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\public\index.php(67): CodeIgniter\CodeIgniter->run()
+#11 C:\laragon\www\Master_Production_Schedule_EPS_Department-ci4-main\system\Commands\Server\rewrite.php(43): require_once('C:\\laragon\\www\\...')
+#12 {main}
+CRITICAL - 2026-11-30 20:11:38 --> pg_query(): Query failed: ERROR:  operator does not exist: smallint = character varying
+LINE 4: ...osition&quot; ON &quot;tblsysuserposition&quot;.&quot;iduserposition&quot; = &quot;tblweb_...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 140.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  operator does not exist: smallint = character varying
+LINE 4: ...osition&quot; ON &quot;tblsysuserposition&quot;.&quot;iduserposition&quot; = &quot;tblweb_...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.', 'SYSTEMPATH\\Database\\Postgre\\Connection.php', 140, [...])
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(140): pg_query(resource (pgsql link), 'SELECT "tblweb_users".*, "tblweb_privilege"."privilege_name", "tblweb_privilege"."id" AS "privilege_id"
+FROM "tblweb_users"
+JOIN "tblweb_privilege" ON "tblweb_privilege"."id" = "tblweb_users"."privilege"
+JOIN "tblsysuserposition" ON "tblsysuserposition"."iduserposition" = "tblweb_users"."position"
+WHERE "username" = \'fauzan\'
+AND "password" = \'39adb8d1fba094029b87edf3f794b2e8dca196de\'
+AND "enable_login" = \'aktif\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\Postgre\Connection->execute('SELECT "tblweb_users".*, "tblweb_privilege"."privilege_name", "tblweb_privilege"."id" AS "privilege_id"
+FROM "tblweb_users"
+JOIN "tblweb_privilege" ON "tblweb_privilege"."id" = "tblweb_users"."privilege"
+JOIN "tblsysuserposition" ON "tblsysuserposition"."iduserposition" = "tblweb_users"."position"
+WHERE "username" = \'fauzan\'
+AND "password" = \'39adb8d1fba094029b87edf3f794b2e8dca196de\'
+AND "enable_login" = \'aktif\'')
+ 4 SYSTEMPATH\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "tblweb_users".*, "tblweb_privilege"."privilege_name", "tblweb_privilege"."id" AS "privilege_id"
+FROM "tblweb_users"
+JOIN "tblweb_privilege" ON "tblweb_privilege"."id" = "tblweb_users"."privilege"
+JOIN "tblsysuserposition" ON "tblsysuserposition"."iduserposition" = "tblweb_users"."position"
+WHERE "username" = \'fauzan\'
+AND "password" = \'39adb8d1fba094029b87edf3f794b2e8dca196de\'
+AND "enable_login" = \'aktif\'')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(1585): CodeIgniter\Database\BaseConnection->query('SELECT "tblweb_users".*, "tblweb_privilege"."privilege_name", "tblweb_privilege"."id" AS "privilege_id"
+FROM "tblweb_users"
+JOIN "tblweb_privilege" ON "tblweb_privilege"."id" = "tblweb_users"."privilege"
+JOIN "tblsysuserposition" ON "tblsysuserposition"."iduserposition" = "tblweb_users"."position"
+WHERE "username" = :username:
+AND "password" = :password:
+AND "enable_login" = :enable_login:', [...], false)
+ 6 APPPATH\Models\AuthModel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH\Controllers\Auth.php(33): App\Models\AuthModel->login('fauzan', '39adb8d1fba094029b87edf3f794b2e8dca196de', 'aktif')
+ 8 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Auth->login()
+ 9 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Commands\Server\rewrite.php(43): require_once('FCPATH\\index.php')

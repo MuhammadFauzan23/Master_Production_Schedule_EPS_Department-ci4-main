@@ -12,7 +12,7 @@ class AuthModel extends Model
     function login($username, $password, $stts_login_1)
     {
         return $this->db->table('tblweb_users')->where(['username' => $username, 'password' => $password, 'enable_login' => $stts_login_1])
-            ->select('tblweb_users.*, tblweb_privilege.privilege_name , tblweb_privilege.id AS privilege_id, ')
+            ->select('tblweb_users.*, tblweb_privilege.privilege_name, tblweb_privilege.id AS privilege_id')
             ->join('tblweb_privilege', 'tblweb_privilege.id = tblweb_users.privilege')
             ->join('tblsysuserposition', 'tblsysuserposition.iduserposition = tblweb_users.position')
             ->get()->getRowArray();
@@ -21,7 +21,7 @@ class AuthModel extends Model
     function cek_login($username, $password, $stts_login_2)
     {
         return $this->db->table('tblweb_users')->where(['username' => $username, 'password' => $password, 'enable_login' => $stts_login_2])
-            ->select('tblweb_users.*, tblweb_privilege.privilege_name , tblweb_privilege.id AS privilege_id, ')
+            ->select('tblweb_users.*, tblweb_privilege.privilege_name, tblweb_privilege.id AS privilege_id')
             ->join('tblweb_privilege', 'tblweb_privilege.id = tblweb_users.privilege')
             ->join('tblsysuserposition', 'tblsysuserposition.iduserposition = tblweb_users.position')
             ->get()->getRowArray();
